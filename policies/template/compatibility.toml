@@ -1,0 +1,33 @@
+# SPDX-License-Identifier: MulanPSL-2.0
+
+schema_version = 1
+
+[policy_contract]
+version = 1
+template_revision = 1
+
+[kernel]
+# The unmodified process template has no BPF implementation. A real sched_ext
+# policy must declare the configuration capabilities it actually requires.
+required_configs = []
+recommended_configs = []
+
+[scx]
+version = "none"
+upstream = "none"
+tag = "none"
+commit = "none"
+provenance = "none"
+
+[userspace]
+libbpf_rs = "none"
+
+[build]
+rust_min = "1.82"
+clang = "not-required"
+bpftool = "not-required"
+
+[bpf]
+source_files = []
+kfunc_count = 0
+struct_ops_callbacks = []

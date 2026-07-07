@@ -1,0 +1,97 @@
+# SPDX-License-Identifier: MulanPSL-2.0
+
+schema_version = 1
+
+[policy_contract]
+version = 1
+template_revision = 1
+
+[kernel]
+# Compatibility is capability based. No minimum kernel release is implied.
+required_configs = [
+    "CONFIG_SCHED_CLASS_EXT",
+    "CONFIG_BPF_SYSCALL",
+    "CONFIG_DEBUG_INFO_BTF",
+]
+recommended_configs = ["CONFIG_BPF_JIT"]
+
+[scx]
+version = "1.0.21"
+upstream = "https://github.com/sched-ext/scx"
+tag = "unrecorded"
+commit = "unrecorded"
+provenance = "third_party/scx/UPSTREAM.md"
+
+[userspace]
+libbpf_rs = "=0.26.0-beta.1"
+
+[build]
+# Exact versions used for a release are captured in the generated Hub manifest.
+rust_min = "1.82"
+clang = "record-at-build"
+bpftool = "record-at-build"
+
+[bpf]
+source_files = ["src/bpf/simple.bpf.c"]
+kfunc_count = 4
+struct_ops_callbacks = [
+    "select_cpu",
+    "enqueue",
+    "dispatch",
+    "running",
+    "stopping",
+    "init",
+    "exit",
+]
+
+[[bpf.kfuncs]]
+name = "scx_bpf_test_and_clear_cpu_idle"
+return_type = "bool"
+prototype_source = "third_party/scx/include/scx/common.bpf.h"
+
+[[bpf.kfuncs.parameters]]
+name = "cpu"
+type = "s32"
+
+[[bpf.kfuncs]]
+name = "scx_bpf_dispatch"
+return_type = "void"
+prototype_source = "third_party/scx/include/scx/common.bpf.h"
+
+[[bpf.kfuncs.parameters]]
+name = "p"
+type = "struct task_struct *"
+
+[[bpf.kfuncs.parameters]]
+name = "dsq_id"
+type = "u64"
+
+[[bpf.kfuncs.parameters]]
+name = "slice"
+type = "u64"
+
+[[bpf.kfuncs.parameters]]
+name = "enq_flags"
+type = "u64"
+
+[[bpf.kfuncs]]
+name = "scx_bpf_consume"
+return_type = "bool"
+prototype_source = "third_party/scx/include/scx/common.bpf.h"
+
+[[bpf.kfuncs.parameters]]
+name = "dsq_id"
+type = "u64"
+
+[[bpf.kfuncs]]
+name = "scx_bpf_create_dsq"
+return_type = "s32"
+prototype_source = "third_party/scx/include/scx/common.bpf.h"
+
+[[bpf.kfuncs.parameters]]
+name = "dsq_id"
+type = "u64"
+
+[[bpf.kfuncs.parameters]]
+name = "node"
+type = "s32"

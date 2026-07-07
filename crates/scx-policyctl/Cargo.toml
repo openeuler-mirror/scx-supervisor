@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: MulanPSL-2.0
+
+[package]
+name = "scx_policyctl"
+version = "0.2.0"
+edition = "2021"
+rust-version = "1.82"
+description = "scx-policyctl - CLI tool for controlling scx-supervisord"
+license = "MulanPSL-2.0"
+
+[[bin]]
+name = "scx-policyctl"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1.0.65"
+log = "0.4.17"
+env_logger = "0.10"
+clap = { version = "4", features = ["derive"] }
+serde_json = "1.0"
+scx_control_protocol = { path = "../scx-control-protocol" }

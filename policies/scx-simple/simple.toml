@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MulanPSL-2.0
+
+# scx_simple policy configuration file
+# Parsed by scx_simple directly; scx-supervisord does not interpret its contents.
+
+# Log level: "trace", "debug", "info", "warn", "error"
+log_level = "info"
+# Log file path (empty string disables file logging)
+log_file = "/var/log/scx-supervisor/simple.log"
+
+# Maximum scheduling time slice (microseconds)
+slice_us = 20000
