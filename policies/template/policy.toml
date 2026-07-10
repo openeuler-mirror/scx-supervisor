@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: MulanPSL-2.0
+
+log_level = "info"
+heartbeat_secs = 5

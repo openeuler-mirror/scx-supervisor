@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: MulanPSL-2.0
+
+schema_version = 1
+upstream_version = "1.0.21"
+upstream_commit = "unrecorded"
+
+[[components]]
+path = "scx-cargo"
+purpose = "Build-time BPF skeleton and interface generation"
+
+[[components]]
+path = "scx-utils"
+purpose = "Userspace sched_ext loading, attach, compatibility and UEI helpers"
+
+[[components]]
+path = "include"
+purpose = "BPF headers embedded by scx-utils and used by policy BPF sources"
+
+[[components]]
+path = "scripts/gen_enums.py"
+purpose = "Upstream provenance for generated sched_ext enum files"
+
+[pruning]
+method = "component allow-list"
+excluded = ["scheduler implementations", "integration tests", "build outputs"]
+note = "Do not remove individual headers without passing standalone BPF build verification."

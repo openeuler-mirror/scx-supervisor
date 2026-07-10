@@ -1,0 +1,40 @@
+# SPDX-License-Identifier: MulanPSL-2.0
+
+# scx-supervisor configuration file
+# Parsed by scx-supervisord to define service behaviour and the policy registry.
+
+[service]
+socket_path = "/run/scx-supervisor/scx-supervisord.sock"
+# Optional group allowed to use scx-policyctl without root. When set, the
+# socket is owned by this group and uses mode 0660 instead of 0600.
+# socket_group = "scx-supervisor"
+pid_file    = "/run/scx-supervisor/scx-supervisord.pid"
+runtime_dir = "/run/scx-supervisor"
+log_level   = "info"
+log_file    = "/var/log/scx-supervisor/scx-supervisord.log"
+
+[default]
+# Policy binary to load on service startup. Leave empty for an idle,
+# server-only installation, then run: scx-policyctl start simple
+policy = ""
+# Automatically restart the policy process after an abnormal exit
+auto_restart = true
+# Delay between consecutive restart attempts (milliseconds)
+restart_delay_ms = 1000
+# Maximum consecutive restart count before falling back to fallback_policy
+max_restart_count = 3
+# Policy to switch to when max_restart_count is exceeded. Empty disables it.
+fallback_policy = ""
+
+# Policy registry
+# The supervisor only needs to know: name -> binary path + config path
+
+[policies.simple]
+binary = "/usr/libexec/scx-supervisor/scx_simple"
+# Optional arguments inserted before "--config".
+args = []
+config = "/etc/scx-supervisor/simple.toml"
+# Wait until the policy reports that BPF has been loaded and attached.
+readiness = "status-file"
+startup_timeout_ms = 5000
+stop_timeout_ms = 5000

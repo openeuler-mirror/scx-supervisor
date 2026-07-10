@@ -1,0 +1,37 @@
+# SPDX-License-Identifier: MulanPSL-2.0
+
+[workspace]
+resolver = "2"
+
+[profile.release]
+lto = "thin"
+
+[package]
+name = "scx_policy_template"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.82"
+description = "Minimal policy process template for scx-supervisor"
+license = "MulanPSL-2.0"
+
+[package.metadata.scx-hub]
+config = "policy.toml"
+readiness = "status-file"
+min_supervisor = "0.2.0"
+requires_sched_ext = false
+requires_btf = false
+source_kind = "native"
+
+[[bin]]
+name = "scx_policy_template"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1.0"
+clap = { version = "4", features = ["derive"] }
+env_logger = "0.10"
+log = "0.4"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+toml = "0.8"
+signal-hook = "0.3"
